@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简佳豪 · 视觉传达设计师｜个人简历与作品集</title>
+  <style>
+    :root {
+      /* Unified Warm-Mineral Undertone (Hue 32–40°) */
+      --bg-top: #FAF8F5;
+      --bg-paper: #F3EFE7;
+      --bg-stone: #E9E3D8;
+      --card-light: #FFFFFF;
+      --pavilion-dark: #1B1918;
+      --pavilion-card: #24211F;
+      --pavilion-soft: #2E2A27;
+
+      --ink: #1C1917;
+      --ink-secondary: #57534E;
+      --ink-muted: #78716C;
+      --light-ink: #F5F2EC;
+      --light-secondary: #C4BDB4;
+      --light-muted: #928A80;
+
+      --vermilion: #C43B31;
+      --vermilion-grad: linear-gradient(135deg, #C43B31 0%, #DF5D4F 100%);
+      --vermilion-soft: rgba(196, 59, 49, 0.10);
+      --vermilion-glow: rgba(196, 59, 49, 0.28);
+      --celadon: #527974;
+      --celadon-soft: rgba(82, 121, 116, 0.13);
+
+      --line-light: rgba(28, 25, 23, 0.09);
+      --line-dark: rgba(245, 242, 236, 0.10);
+
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "Consolas", "SFMono-Regular", "JetBrains Mono", monospace;
+
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --max-w: 1220px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      /* Continuous warm tonal flow instead of hard polar cuts */
+      background: linear-gradient(
+        180deg,
+        var(--bg-top) 0%,
+        var(--bg-paper) 22%,
+        var(--bg-stone) 44%,
+        var(--bg-stone) 72%,
+        var(--bg-paper) 92%,
+        #EDE8DF 100%
+      );
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* 1. Sticky Frosted Topbar + Scroll Progress Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(250, 248, 245, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--vermilion), #E06B58, var(--celadon));
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-seal {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--vermilion-grad);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px var(--vermilion-glow);
+      transition: transform 0.25s var(--ease-out-expo);
+    }
+
+    .brand:hover .brand-seal {
+      transform: rotate(-6deg) scale(1.05);
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 0.22s ease;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--vermilion);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.28s var(--ease-out-expo);
+    }
+
+    .nav-links a:hover {
+      color: var(--vermilion);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.22s var(--ease-out-expo), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--vermilion-grad);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(196, 59, 49, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(196, 59, 49, 0.34);
+    }
+
+    .btn-dark {
+      background: var(--pavilion-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #2D2927;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      border: 1px solid var(--line-light);
+    }
+
+    .btn-outline:hover {
+      background: #FFFFFF;
+      border-color: rgba(28, 25, 23, 0.26);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost-dark {
+      background: rgba(245, 242, 236, 0.06);
+      color: var(--light-ink);
+      border: 1px solid var(--line-dark);
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(245, 242, 236, 0.14);
+      border-color: rgba(245, 242, 236, 0.28);
+      transform: translateY(-2px);
+    }
+
+    /* Ambient Orbs */
+    @keyframes ambientDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(26px, -18px, 0) scale(1.08); }
+    }
+
+    @keyframes floatPill {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 4px var(--vermilion-soft); }
+      50% { box-shadow: 0 0 0 8px rgba(196, 59, 49, 0.04); }
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes cardFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.72s var(--ease-out-expo), transform 0.72s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 2. Editorial Hero Section */
+    .hero {
+      position: relative;
+      padding: 62px 0 68px;
+      overflow: hidden;
+      background-image:
+        linear-gradient(to right, rgba(28, 25, 23, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(28, 25, 23, 0.032) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--bg-paper));
+      pointer-events: none;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      animation: ambientDrift 15s ease-in-out infinite alternate;
+    }
+
+    .hero-orb-1 {
+      width: 420px;
+      height: 420px;
+      top: -110px;
+      right: 6%;
+      background: rgba(196, 59, 49, 0.09);
+    }
+
+    .hero-orb-2 {
+      width: 360px;
+      height: 360px;
+      bottom: -80px;
+      left: -60px;
+      background: rgba(82, 121, 116, 0.09);
+      animation-delay: -6s;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line-light);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(28, 25, 23, 0.04);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      animation: pulseDot 2.8s ease-in-out infinite;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--celadon);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 5vw, 56px);
+      line-height: 1.14;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title .accent {
+      color: var(--vermilion);
+    }
+
+    .hero-tagline {
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-bio {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--ink-secondary);
+      max-width: 640px;
+      padding-left: 16px;
+      border-left: 3px solid var(--vermilion);
+    }
+
+    .hero-cta-row {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-metrics {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 14px 14px 12px;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .metric-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(196, 59, 49, 0.28);
+      box-shadow: 0 10px 24px rgba(28, 25, 23, 0.06);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-val span {
+      color: var(--vermilion);
+    }
+
+    .metric-label {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Right Portrait Composition with 3D Tilt */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 14px 0;
+      perspective: 1000px;
+    }
+
+    .portrait-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      transform-style: preserve-3d;
+      transition: transform 0.45s var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    .portrait-offset-frame {
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      border: 2px solid var(--vermilion);
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+      opacity: 0.82;
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+
+    .portrait-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: 0 24px 52px rgba(28, 25, 23, 0.11);
+    }
+
+    .portrait-img-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #E2E6EC;
+      aspect-ratio: 7 / 10;
+    }
+
+    .portrait-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .portrait-card:hover .portrait-img-wrap img {
+      transform: scale(1.025);
+    }
+
+    .portrait-caption {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .portrait-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .portrait-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .seal-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: var(--celadon-soft);
+      color: var(--celadon);
+      white-space: nowrap;
+    }
+
+    .floating-work-pill {
+      position: absolute;
+      left: -26px;
+      bottom: 62px;
+      background: rgba(27, 25, 24, 0.94);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 32px rgba(27, 25, 24, 0.24);
+      border: 1px solid rgba(245, 242, 236, 0.14);
+      animation: floatPill 4.6s ease-in-out infinite;
+    }
+
+    .floating-work-pill:hover {
+      animation-play-state: paused;
+      border-color: rgba(196, 59, 49, 0.6);
+    }
+
+    .floating-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .floating-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .floating-sub {
+      font-size: 11px;
+      color: #F4A9A3;
+    }
+
+    /* Section Header Pattern */
+    .section-light {
+      padding: 68px 0 74px;
+      position: relative;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .pavilion-shell .sec-head {
+      border-bottom-color: var(--line-dark);
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .sec-desc {
+      max-width: 500px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .pavilion-shell .sec-desc {
+      color: var(--light-secondary);
+    }
+
+    /* 3. Core Capabilities Bento Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo), border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--vermilion), var(--celadon));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      background: #FFFFFF;
+      box-shadow: 0 18px 38px rgba(28, 25, 23, 0.08);
+      border-color: rgba(196, 59, 49, 0.25);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-wide {
+      grid-column: span 3;
+    }
+
+    .bento-third {
+      grid-column: span 2;
+    }
+
+    .bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bento-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--vermilion);
+      background: var(--vermilion-soft);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .bento-cat {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--celadon);
+    }
+
+    .bento-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .bento-body {
+      font-size: 13.8px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 4px;
+    }
+
+    .tool-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: var(--bg-paper);
+      color: var(--ink);
+      border: 1px solid var(--line-light);
+      transition: transform 0.18s ease;
+    }
+
+    .bento-card:hover .tool-pill {
+      transform: translateY(-1px);
+    }
+
+    .tool-pill.ai {
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+      border-color: rgba(196, 59, 49, 0.20);
+    }
+
+    /* Kinetic Editorial Marquee Bridge (Smooth Visual Ramp) */
+    .marquee-bridge {
+      padding: 16px 0 38px;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 32px;
+      animation: marqueeScroll 36s linear infinite;
+    }
+
+    .marquee-bridge:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 32px;
+      white-space: nowrap;
+    }
+
+    .marquee-item::after {
+      content: "◆";
+      font-size: 9px;
+      color: var(--vermilion);
+      opacity: 0.7;
+    }
+
+    /* 4. Sculptural Rounded Warm-Ink Pavilion (#portfolio) */
+    .pavilion-outer {
+      padding: 0 24px 28px;
+    }
+
+    .pavilion-shell {
+      position: relative;
+      max-width: 1320px;
+      margin: 0 auto;
+      border-radius: 32px;
+      padding: 72px 48px;
+      color: var(--light-ink);
+      background:
+        radial-gradient(ellipse at 14% 0%, rgba(196, 59, 49, 0.15), transparent 46%),
+        radial-gradient(ellipse at 88% 100%, rgba(82, 121, 116, 0.14), transparent 48%),
+        var(--pavilion-dark);
+      border: 1px solid rgba(245, 242, 236, 0.08);
+      box-shadow: 0 36px 88px rgba(28, 25, 23, 0.22);
+      overflow: hidden;
+    }
+
+    .pavilion-shell .container {
+      padding: 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--light-secondary);
+      background: var(--pavilion-card);
+      border: 1px solid var(--line-dark);
+      transition: all 0.24s var(--ease-out-expo);
+    }
+
+    .filter-btn:hover {
+      color: #FFFFFF;
+      border-color: rgba(245, 242, 236, 0.30);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--vermilion-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 20px var(--vermilion-glow);
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .project-block {
+      background: var(--pavilion-card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: border-color 0.3s ease;
+    }
+
+    .project-block:hover {
+      border-color: rgba(245, 242, 236, 0.18);
+    }
+
+    .project-block.hidden {
+      display: none;
+    }
+
+    .project-block.animating {
+      animation: cardFadeUp 0.45s var(--ease-out-expo) both;
+    }
+
+    .proj-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .proj-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #F2A59E;
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    .proj-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .proj-conclusion {
+      margin-top: 8px;
+      font-size: 14.5px;
+      color: var(--light-secondary);
+      max-width: 780px;
+    }
+
+    .proj-badge {
+      padding: 7px 14px;
+      border-radius: 6px;
+      background: rgba(196, 59, 49, 0.18);
+      border: 1px solid rgba(196, 59, 49, 0.45);
+      color: #FFB9B3;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .proj-badge.celadon {
+      background: rgba(82, 121, 116, 0.22);
+      border-color: rgba(82, 121, 116, 0.52);
+      color: #AED7D2;
+    }
+
+    /* Background - Action - Result Grid */
+    .bar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .bar-card {
+      background: var(--pavilion-soft);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      transition: transform 0.24s var(--ease-out-expo), border-color 0.24s ease;
+    }
+
+    .bar-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 242, 236, 0.22);
+    }
+
+    .bar-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #F2A59E;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar-label::before {
+      content: "";
+      width: 14px;
+      height: 2px;
+      background: var(--vermilion);
+    }
+
+    .bar-text {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--light-secondary);
+    }
+
+    .data-hl {
+      color: #FFFFFF;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: rgba(245, 242, 236, 0.10);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Project 1: Interactive Showcase Stage */
+    .stage-wrap {
+      display: grid;
+      grid-template-columns: 1.65fr 0.95fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .stage-main {
+      position: relative;
+      background: #141211;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-img-box {
+      position: relative;
+      flex: 1;
+      min-height: 360px;
+      background: #171514;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .stage-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      transition: opacity 0.24s ease, transform 0.45s var(--ease-out-expo);
+    }
+
+    .stage-img-box img.fading {
+      opacity: 0.15;
+      transform: scale(0.985);
+    }
+
+    .stage-img-box:hover img:not(.fading) {
+      transform: scale(1.02);
+    }
+
+    .stage-footer {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line-dark);
+      background: rgba(245, 242, 236, 0.03);
+    }
+
+    .stage-caption {
+      font-size: 13px;
+      color: var(--light-ink);
+      font-weight: 600;
+    }
+
+    .thumb-rail {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      align-content: start;
+    }
+
+    .thumb-item {
+      background: var(--pavilion-soft);
+      border: 1.5px solid var(--line-dark);
+      border-radius: 9px;
+      overflow: hidden;
+      text-align: left;
+      transition: border-color 0.22s ease, transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease;
+    }
+
+    .thumb-item:hover {
+      border-color: rgba(245, 242, 236, 0.34);
+      transform: translateY(-2px);
+    }
+
+    .thumb-item.active {
+      border-color: var(--vermilion);
+      box-shadow: 0 0 0 2px var(--vermilion-glow);
+    }
+
+    .thumb-item img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .thumb-label {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      color: var(--light-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thumb-item.active .thumb-label {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Project 2: Poster Wall + Hover Zoom Overlay */
+    .poster-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .poster-card,
+    .safety-card,
+    .news-feature,
+    .logo-feature {
+      position: relative;
+      background: var(--pavilion-soft);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.32s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.32s var(--ease-out-expo);
+    }
+
+    .poster-card:hover,
+    .safety-card:hover,
+    .news-feature:hover,
+    .logo-feature:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 242, 236, 0.30);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.32);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(27, 25, 24, 0.78);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.24s ease, transform 0.24s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .poster-card:hover .zoom-hint,
+    .safety-card:hover .zoom-hint,
+    .news-feature:hover .zoom-hint,
+    .logo-feature:hover .zoom-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .poster-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4.2;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+
+    .poster-card:hover img {
+      transform: scale(1.035);
+    }
+
+    .poster-meta {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .poster-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .poster-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--light-muted);
+    }
+
+    .sub-gallery-head {
+      margin-top: 26px;
+      margin-bottom: 14px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sub-gallery-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .sub-gallery-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--light-muted);
+    }
+
+    /* Project 3: Campus Safety + Heritage Newspaper & Logo */
+    .safety-quad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .safety-card {
+      border-radius: 10px;
+    }
+
+    .safety-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4.1;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+
+    .safety-card:hover img {
+      transform: scale(1.035);
+    }
+
+    .safety-cap {
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--light-ink);
+    }
+
+    .editorial-bottom-row {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .news-feature {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-feature img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1024 / 724;
+      object-fit: contain;
+      background: #FFFFFF;
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+
+    .news-feature:hover img {
+      transform: scale(1.015);
+    }
+
+    .news-info {
+      padding: 16px 18px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .news-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .news-sub {
+      font-size: 13px;
+      color: var(--light-secondary);
+      line-height: 1.65;
+    }
+
+    .logo-feature {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .logo-img-stage {
+      flex: 1;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .logo-feature img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      background: #FFFFFF;
+      transition: transform 0.45s var(--ease-out-expo);
+    }
+
+    .logo-feature:hover img {
+      transform: scale(1.04);
+    }
+
+    /* 5. Experience + Education & Honors Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 2px solid rgba(28, 25, 23, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .tl-item {
+      position: relative;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease, background-color 0.25s ease;
+    }
+
+    .tl-item:hover {
+      transform: translateX(4px);
+      background: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(28, 25, 23, 0.06);
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      border: 3px solid var(--bg-paper);
+      box-shadow: 0 0 0 1px var(--vermilion);
+    }
+
+    .tl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tl-org {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tl-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      border: 1px solid var(--line-light);
+    }
+
+    .tl-conclusion {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--vermilion);
+      margin-bottom: 8px;
+    }
+
+    .tl-body {
+      font-size: 14px;
+      line-height: 1.78;
+      color: var(--ink-secondary);
+    }
+
+    .edu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .edu-card {
+      background: linear-gradient(145deg, #24211F 0%, #1B1918 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(245, 242, 236, 0.10);
+      box-shadow: 0 18px 40px rgba(28, 25, 23, 0.14);
+    }
+
+    .edu-card::after {
+      content: "GPA 3.3";
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: var(--vermilion-grad);
+      color: #FFFFFF;
+    }
+
+    .edu-school {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .edu-major {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #AED7D2;
+      font-weight: 600;
+    }
+
+    .edu-desc {
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--light-secondary);
+    }
+
+    .honors-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .honors-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .honor-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .honor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.8px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line-light);
+    }
+
+    .honor-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .honor-badge {
+      flex-shrink: 0;
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+    }
+
+    /* 6. Floating Rounded Warm-Ink Contact Footer */
+    .footer-outer {
+      padding: 8px 24px 42px;
+    }
+
+    .footer-contact {
+      max-width: 1220px;
+      margin: 0 auto;
+      border-radius: 28px;
+      color: var(--light-ink);
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(196, 59, 49, 0.16), transparent 48%),
+        radial-gradient(ellipse at 92% 90%, rgba(82, 121, 116, 0.14), transparent 50%),
+        var(--pavilion-dark);
+      border: 1px solid rgba(245, 242, 236, 0.08);
+      box-shadow: 0 28px 72px rgba(28, 25, 23, 0.18);
+      padding: 54px 48px 34px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .footer-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .footer-sub {
+      font-size: 14.5px;
+      color: var(--light-secondary);
+      max-width: 520px;
+    }
+
+    .cta-deck {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--light-muted);
+    }
+
+    /* Animated Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(18, 16, 15, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1080px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transform: scale(0.95);
+      transition: transform 0.32s var(--ease-out-expo);
+    }
+
+    .lightbox.open .lightbox-inner {
+      transform: scale(1);
+    }
+
+    .lightbox-img-stage {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .lightbox-img {
+      max-height: 76vh;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      cursor: zoom-in;
+      transition: opacity 0.2s ease;
+    }
+
+    .lightbox.zoomed .lightbox-inner {
+      max-width: 94vw;
+    }
+
+    .lightbox.zoomed .lightbox-img-stage {
+      overflow: auto;
+      max-height: 78vh;
+      max-width: 94vw;
+      align-items: flex-start;
+      justify-content: flex-start;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 8px;
+    }
+
+    .lightbox.zoomed .lightbox-img {
+      width: 2600px;
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+    }
+
+    .lightbox-img.stepping {
+      opacity: 0.2;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #FFFFFF;
+    }
+
+    .lightbox-cap-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lightbox-proj {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #F2A59E;
+    }
+
+    .lightbox-cap {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lb-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: rgba(245, 242, 236, 0.12);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(245, 242, 236, 0.20);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lb-btn:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 26px;
+      bottom: 26px;
+      z-index: 150;
+      background: var(--pavilion-dark);
+      color: #FFFFFF;
+      border: 1px solid var(--vermilion);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s var(--ease-out-expo);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .stage-wrap,
+      .editorial-bottom-row,
+      .split-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .safety-quad {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .bento-wide,
+      .bento-third {
+        grid-column: span 6;
+      }
+
+      .bar-grid,
+      .poster-trio {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .floating-work-pill {
+        left: 12px;
+        bottom: 72px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .sec-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .sec-desc {
+        text-align: left;
+      }
+
+      .pavilion-outer,
+      .footer-outer {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .pavilion-shell,
+      .footer-contact {
+        padding: 40px 22px;
+        border-radius: 22px;
+      }
+
+      .proj-header {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .cta-deck {
+        grid-template-columns: 1fr;
+      }
+
+      .project-block {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Sticky Frosted Topbar + Scroll Progress -->
+  <header class="topbar">
+    <div id="scroll-progress" class="scroll-progress"></div>
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-seal">简</span>
+        <div class="brand-text">
+          <span class="brand-name">简佳豪</span>
+          <span class="brand-sub">Visual Designer · Portfolio</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#skills">核心能力</a>
+        <a href="#portfolio">代表作品</a>
+        <a href="#experience">经历与教育</a>
+        <a href="#contact">联系方式</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="./简佳豪-设计师-个人简历.pdf" download>下载 PDF 简历</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Editorial Hero Section -->
+  <section id="top" class="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <div class="container hero-grid">
+      <div class="reveal" data-delay="0">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          南昌工学院 · 视觉传达设计大二 ｜ 求职意向：设计师
+        </div>
+        <div class="hero-eyebrow">00 / EDITORIAL PORTFOLIO RESUME</div>
+        <h1 class="hero-title">
+          简佳豪 <span class="accent">·</span> 视觉设计
+        </h1>
+        <p class="hero-tagline">视觉传达大二设计师，善用AI赋能创意与平面视觉落地。</p>
+        <p class="hero-bio">
+          我是注重审美与效率的设计师。现就读南昌工学院视觉传达设计大二，绩点 <strong>3.3</strong>，熟练使用 PS、AI、CDR 及 Gemini、豆包、DeepSeek，获第四届“红色IP”大赛二等奖，兼具办公部统筹与 <strong>2</strong> 次返家乡实践。
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="#portfolio">浏览 19 件代表作品 ↓</a>
+          <a class="btn btn-dark" href="./简佳豪-设计师-个人简历.pdf" download>下载 PDF 简历</a>
+          <a class="btn btn-outline" href="./简佳豪-设计师-个人简历.docx" download>下载 Word 简历</a>
+          <button class="btn btn-outline" type="button" onclick="copyText('15279058726', '电话号码 15279058726')">复制电话</button>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <div class="metric-val"><span class="count-up" data-target="3.3" data-decimals="1" style="color:inherit;">3.3</span><span> GPA</span></div>
+            <div class="metric-label">视觉传达设计科班</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">二等<span>奖</span></div>
+            <div class="metric-label">第四届红色 IP 文创大赛</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val"><span class="count-up" data-target="19" data-decimals="0" style="color:inherit;">19</span><span> 件</span></div>
+            <div class="metric-label">真实设计作品展示</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val"><span class="count-up" data-target="2" data-decimals="0" style="color:inherit;">2</span><span> 次</span></div>
+            <div class="metric-label">“返家乡”社会实践</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-delay="120">
+        <div id="portrait-stage" class="portrait-stage">
+          <div id="portrait-offset" class="portrait-offset-frame"></div>
+          <div class="portrait-card">
+            <div class="portrait-img-wrap">
+              <img src="./assets/portrait.png" alt="简佳豪美式证件照">
+            </div>
+            <div class="portrait-caption">
+              <div>
+                <div class="portrait-name">简佳豪 · 男 · 20岁</div>
+                <div class="portrait-meta">籍贯：江西新余 ｜ 共青团员</div>
+              </div>
+              <span class="seal-tag">入党积极分子</span>
+            </div>
+          </div>
+          <a href="#project-hongxing" class="floating-work-pill">
+            <img class="floating-thumb" src="./assets/work-hongxing-studio1.jpg" alt="红星照雪台灯缩略图">
+            <div>
+              <div class="floating-title">代表作《红星照雪》</div>
+              <div class="floating-sub">Gemini 辅助效果图 · 二等奖 →</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Core Capabilities Bento Grid -->
+  <section id="skills" class="section-light">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">01 / CORE CAPABILITIES</div>
+          <h2 class="sec-title">核心能力矩阵</h2>
+        </div>
+        <p class="sec-desc">先看能力结论，再以真实软件栈、竞赛获奖与作品落地作为支撑证据。</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-wide reveal" data-delay="0">
+          <div>
+            <div class="bento-top">
+              <span class="bento-num">SKILL 01</span>
+              <span class="bento-cat">平面设计基底</span>
+            </div>
+            <h3 class="bento-title" style="margin-top:12px;">具备扎实的平面与视觉传达设计功底</h3>
+            <p class="bento-body" style="margin-top:8px;">
+              熟练使用 <strong>Photoshop、Illustrator、CorelDRAW</strong> 完成图形创意、品牌海报、标识设计与报刊编排，独立完成《五色·见中国》、《景田 Move On》3 版海报、《平安校园》4 幅海报、《艺术A2525班》Logo 及《中国文化遗产报》跨页排版。
+            </p>
+          </div>
+          <div class="pill-group">
+            <span class="tool-pill">Photoshop (PS)</span>
+            <span class="tool-pill">Illustrator (AI)</span>
+            <span class="tool-pill">CorelDRAW (CDR)</span>
+            <span class="tool-pill">品牌海报 / Logo 标识</span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-wide reveal" data-delay="90">
+          <div>
+            <div class="bento-top">
+              <span class="bento-num">SKILL 02</span>
+              <span class="bento-cat">AIGC 视觉赋能</span>
+            </div>
+            <h3 class="bento-title" style="margin-top:12px;">擅长将 AI 大模型深度融入视觉创意生成</h3>
+            <p class="bento-body" style="margin-top:8px;">
+              熟练运用主流大模型辅助主题构思、文案梳理与效果图渲染；在红色文旅文创作品《红星照雪》中主动使用 <strong>Gemini</strong> 生成灯光、生活与影棚多场景作品效果图，最终斩获大赛二等奖。
+            </p>
+          </div>
+          <div class="pill-group">
+            <span class="tool-pill ai">Gemini</span>
+            <span class="tool-pill ai">豆包</span>
+            <span class="tool-pill ai">DeepSeek</span>
+            <span class="tool-pill ai">ChatGPT</span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-third reveal" data-delay="60">
+          <div>
+            <div class="bento-top">
+              <span class="bento-num">SKILL 03</span>
+              <span class="bento-cat">智能体与效率开发</span>
+            </div>
+            <h3 class="bento-title" style="margin-top:12px;">积极实践前沿 AI 智能体与效率工具</h3>
+            <p class="bento-body" style="margin-top:8px;">
+              依托<strong>全国计算机二级证书</strong>基础能力，持续钻研 AI 编程与智能体辅助工具，探索用 AI 赋能设计工作流与数字原型落地。
+            </p>
+          </div>
+          <div class="pill-group">
+            <span class="tool-pill ai">Antigravity</span>
+            <span class="tool-pill ai">Codex</span>
+            <span class="tool-pill ai">WorkBuddy</span>
+            <span class="tool-pill">计算机二级</span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-third reveal" data-delay="140">
+          <div>
+            <div class="bento-top">
+              <span class="bento-num">SKILL 04</span>
+              <span class="bento-cat">文创与结构拆解</span>
+            </div>
+            <h3 class="bento-title" style="margin-top:12px;">具备文化 IP 转译与结构视觉表达能力</h3>
+            <p class="bento-body" style="margin-top:8px;">
+              能把传统文化意象转为清晰的现代视觉语言：包括《红星照雪》<strong>5 层</strong>雪山与 <strong>400×180×230mm</strong> 三视图图表，及《五色·见中国》器物色卡系统。
+            </p>
+          </div>
+          <div class="pill-group">
+            <span class="tool-pill">结构爆炸图</span>
+            <span class="tool-pill">三视图尺寸标注</span>
+            <span class="tool-pill">传统色卡</span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-third reveal" data-delay="220">
+          <div>
+            <div class="bento-top">
+              <span class="bento-num">SKILL 05</span>
+              <span class="bento-cat">组织与执行力</span>
+            </div>
+            <h3 class="bento-title" style="margin-top:12px;">拥有可靠的组织统筹意识与踏实执行力</h3>
+            <p class="bento-body" style="margin-top:8px;">
+              担任学院学生会<strong>办公部部长</strong>统筹日常事务与跨部门对接，并参与 <strong>2 次</strong>“返家乡”社会实践，性格踏实稳重、沟通清晰。
+            </p>
+          </div>
+          <div class="pill-group">
+            <span class="tool-pill">学生会办公部部长</span>
+            <span class="tool-pill">2 次返家乡实践</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kinetic Editorial Marquee Bridge -->
+  <div class="marquee-bridge" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">PHOTOSHOP · ILLUSTRATOR · CORELDRAW</span>
+      <span class="marquee-item">GEMINI · 豆包 · DEEPSEEK · CHATGPT</span>
+      <span class="marquee-item">ANTIGRAVITY · CODEX · WORKBUDDY</span>
+      <span class="marquee-item">红星照雪 · 五色见中国 · 景田 MOVE ON</span>
+      <span class="marquee-item">平安校园 · 中国文化遗产报 · 艺术A2525班</span>
+      <span class="marquee-item">PHOTOSHOP · ILLUSTRATOR · CORELDRAW</span>
+      <span class="marquee-item">GEMINI · 豆包 · DEEPSEEK · CHATGPT</span>
+      <span class="marquee-item">ANTIGRAVITY · CODEX · WORKBUDDY</span>
+      <span class="marquee-item">红星照雪 · 五色见中国 · 景田 MOVE ON</span>
+      <span class="marquee-item">平安校园 · 中国文化遗产报 · 艺术A2525班</span>
+    </div>
+  </div>
+
+  <!-- 4. Sculptural Rounded Warm-Ink Pavilion (#portfolio) -->
+  <div id="portfolio" class="pavilion-outer">
+    <section class="pavilion-shell">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div>
+            <div class="sec-kicker">02 / SELECTED WORKS EXHIBITION</div>
+            <h2 class="sec-title">代表项目与个人作品展厅</h2>
+          </div>
+          <p class="sec-desc">共收录 3 大代表专题、19 张真实作品原图。点击任意画面可全屏放大并左右切换浏览。</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="作品分类筛选">
+          <button class="filter-btn active" type="button" data-filter="all">全部作品 (19)</button>
+          <button class="filter-btn" type="button" data-filter="hongxing">01 · 《红星照雪》台灯 (7)</button>
+          <button class="filter-btn" type="button" data-filter="wuse">02 · 文化与品牌海报 (6)</button>
+          <button class="filter-btn" type="button" data-filter="campus">03 · 校园平面、版式与标志 (6)</button>
+        </div>
+
+        <div class="project-list">
+
+          <!-- Project 01 -->
+          <article id="project-hongxing" class="project-block reveal" data-cat="hongxing">
+            <div class="proj-header">
+              <div>
+                <div class="proj-index">PROJECT 01 · 红色文旅文创 × GEMINI AI 效果图</div>
+                <h3 class="proj-title">《红星照雪》极简创意台灯</h3>
+                <p class="proj-conclusion">紧扣红色文旅命题完成从文化意象提炼、结构拆解到 AI 效果图呈现的完整设计闭环，斩获第四届“红色IP·创绘新时代”文化创意设计大赛二等奖。</p>
+              </div>
+              <span class="proj-badge">第四届红色 IP 大赛 · 二等奖</span>
+            </div>
+
+            <div class="bar-grid">
+              <div class="bar-card">
+                <div class="bar-label">背景 / BACKGROUND</div>
+                <p class="bar-text">面向第四届“红色IP·创绘新时代”文化创意设计大赛（红色文旅赛道），探索兼具红色精神符号与现代极简家居审美的文创灯具设计。</p>
+              </div>
+              <div class="bar-card">
+                <div class="bar-label">行动 / ACTION</div>
+                <p class="bar-text">提炼雪山与红星光影构建 <span class="data-hl">5 层</span> 交错发光造型，定义 <span class="data-hl">400×180×230mm</span> 尺寸与亚克力/航空铝合金/Type-C 结构；用 <strong>Gemini</strong> 生成多场景效果图并结合 <strong>PS、AI、CDR</strong> 整理爆炸图与三视图技术图表。</p>
+              </div>
+              <div class="bar-card">
+                <div class="bar-label">结果 / RESULT</div>
+                <p class="bar-text">输出涵盖场景展示、材料分解、技术尺寸与红光微距特写的 <span class="data-hl">7 张</span> 完整设计图集，在比赛中斩获<strong>二等奖</strong>。</p>
+              </div>
+            </div>
+
+            <div class="stage-wrap">
+              <div class="stage-main">
+                <div class="stage-img-box" onclick="openLightboxBySrc(document.getElementById('hx-stage-img').getAttribute('src'))">
+                  <img id="hx-stage-img" src="./assets/work-hongxing-scene.jpg" alt="《红星照雪》台灯场景展示">
+                </div>
+                <div class="stage-footer">
+                  <span id="hx-stage-caption" class="stage-caption">01 / 07 · 灯光 / 生活 / 摄影棚三联场景展示（Gemini 辅助效果图）</span>
+                  <button class="btn btn-ghost-dark" type="button" onclick="openLightboxBySrc(document.getElementById('hx-stage-img').getAttribute('src'))">放大查看全图 ↗</button>
+                </div>
+              </div>
+
+              <div class="thumb-rail">
+                <button class="thumb-item active" type="button" onclick="selectStage(this, './assets/work-hongxing-scene.jpg', '01 / 07 · 灯光 / 生活 / 摄影棚三联场景展示（Gemini 辅助效果图）')">
+                  <img src="./assets/work-hongxing-scene.jpg" alt="场景展示">
+                  <div class="thumb-label">01 · 三联场景展示</div>
+                </button>
+                <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-materials.jpg', '02 / 07 · 材料结构设计爆炸图（亚克力 / LED / PCB / 铝合金底座）')">
+                  <img src="./assets/work-hongxing-materials.jpg" alt="材料结构图">
+                  <div class="thumb-label">02 · 材料结构图</div>
+                </button>
+                <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-exploded.jpg', '03 / 07 · 红色光影层与电路组件结构拆解图')">
+                  <img src="./assets/work-hongxing-exploded.jpg" alt="结构拆解图">
+                  <div class="thumb-label">03 · 结构拆解图</div>
+                </button>
+                <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-tech.jpg', '04 / 07 · 技术图表三视图（400mm × 180mm × 230mm · 5层结构）')">
+                  <img src="./assets/work-hongxing-tech.jpg" alt="技术图表">
+                  <div class="thumb-label">04 · 技术图表三视图</div>
+                </button>
+                <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-detail.jpg', '05 / 07 · 磨砂亚克力质感与红色 LED 发光边缘微距特写')">
+                  <img src="./assets/work-hongxing-detail.jpg" alt="材质特写">
+                  <div class="thumb-label">05 · 红光材质特写</div>
+                </button>
+                <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-studio1.jpg', '06 / 07 · 浅灰摄影棚视角渲染图')">
+                  <img src="./assets/work-hongxing-studio1.jpg" alt="浅灰影棚渲染">
+                  <div class="thumb-label">06 · 浅灰影棚渲染</div>
+                </button>
+                <button class="thumb-item" type="button" style="grid-column: span 2;" onclick="selectStage(this, './assets/work-hongxing-studio2.jpg', '07 / 07 · 纯白无影棚立体造型渲染图')">
+                  <img src="./assets/work-hongxing-studio2.jpg" alt="纯白影棚渲染" style="aspect-ratio: 21 / 8;">
+                  <div class="thumb-label">07 · 纯白影棚造型渲染（点击切换 / 双击或点左侧放大）</div>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-block reveal" data-cat="wuse">
+            <div class="proj-header">
+              <div>
+                <div class="proj-index">PROJECT 02 · 东方传统色彩 × 商业品牌插画海报</div>
+                <h3 class="proj-title">双风格系列海报：《五色·见中国》 &amp; 《景田 · Move On. 热爱前行》</h3>
+                <p class="proj-conclusion">兼顾东方传统器物静谧美学与现代饮品商业动感插画两种视觉风格，完成 6 幅系列海报落地。</p>
+              </div>
+              <span class="proj-badge celadon">文化 + 商业海报 · 6 幅完整稿</span>
+            </div>
+
+            <div class="bar-grid">
+              <div class="bar-card">
+                <div class="bar-label">背景 / BACKGROUND</div>
+                <p class="bar-text">分别围绕中国传统“五色正色”器物文化与年轻态运动饮品品牌传播需求，探索差异化的系列海报视觉语言。</p>
+              </div>
+              <div class="bar-card">
+                <div class="bar-label">行动 / ACTION</div>
+                <p class="bar-text">运用 <strong>PS、AI、CDR</strong> 构建《五色·见中国》统一 <span class="data-hl">A3 / 300 dpi</span> 色卡网格，对汝窑天青釉、明代剔红、清代玄墨精修排版；同时为景田 Ganten 《Move On. 热爱前行》创作蓝白扁平插画海报，延展瓶身、雪山与海浪冲浪多种动态构图。</p>
+              </div>
+              <div class="bar-card">
+                <div class="bar-label">结果 / RESULT</div>
+                <p class="bar-text">产出《五色·见中国》<span class="data-hl">3 幅</span>与《景田 · Move On. 热爱前行》<span class="data-hl">3 版</span>商业海报方案，形成传统静谧与商业动感并重的海报矩阵。</p>
+              </div>
+            </div>
+
+            <div class="poster-trio">
+              <div class="poster-card" onclick="openLightboxBySrc('./assets/work-wuse-qing.jpg')">
+                <span class="zoom-hint">放大查看 ↗</span>
+                <img src="./assets/work-wuse-qing.jpg" alt="五色见中国 青·天青海报">
+                <div class="poster-meta">
+                  <div>
+                    <div class="poster-name">青 · 天青（雨过天青云破处）</div>
+                    <div class="poster-sub">北宋汝窑天青釉瓷碗 · No.01 / 05</div>
+                  </div>
+                </div>
+              </div>
+              <div class="poster-card" onclick="openLightboxBySrc('./assets/work-wuse-chi.jpg')">
+                <span class="zoom-hint">放大查看 ↗</span>
+                <img src="./assets/work-wuse-chi.jpg" alt="五色见中国 赤·朱漆海报">
+                <div class="poster-meta">
+                  <div>
+                    <div class="poster-name">赤 · 朱漆（一抹朱漆，三千年不褪）</div>
+                    <div class="poster-sub">明代剔红雕漆 · No.02 / 05</div>
+                  </div>
+                </div>
+              </div>
+              <div class="poster-card" onclick="openLightboxBySrc('./assets/work-wuse-mo.jpg')">
+                <span class="zoom-hint">放大查看 ↗</span>
+                <img src="./assets/work-wuse-mo.jpg" alt="五色见中国 墨·玄墨海报">
+                <div class="poster-meta">
+                  <div>
+                    <div class="poster-name">墨 · 玄墨（玄之又玄，众妙之门）</div>
+                    <div class="poster-sub">清代松烟云纹古墨 · No.03 / 05</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-gallery-head">
+              <span class="sub-gallery-title">景田 Ganten · 《Move On. 热爱前行》商业插画海报系列</span>
+              <span class="sub-gallery-tag">3 版构图延展 · 点击查看大图</span>
+            </div>
+
+            <div class="poster-trio">
+              <div class="poster-card" onclick="openLightboxBySrc('./assets/work-ganten-1.jpg')">
+                <span class="zoom-hint">放大查看 ↗</span>
+                <img src="./assets/work-ganten-1.jpg" alt="景田 Move On 热爱前行 海报 01">
+                <div class="poster-meta">
+                  <div>
+                    <div class="poster-name">Move On. 热爱前行 · 构图 01</div>
+                    <div class="poster-sub">雪山剪影 × 瓶身同构 × 海浪冲浪</div>
+                  </div>
+                </div>
+              </div>
+              <div class="poster-card" onclick="openLightboxBySrc('./assets/work-ganten-2.jpg')">
+                <span class="zoom-hint">放大查看 ↗</span>
+                <img src="./assets/work-ganten-2.jpg" alt="景田 Move On 热爱前行 海报 02">
+                <div class="poster-meta">
+                  <div>
+                    <div class="poster-name">Move On. 热爱前行 · 构图 02</div>
+                    <div class="poster-sub">斜向动感水带 × 速度线视觉延展</div>
+                  </div>
+                </div>
+              </div>
+              <div class="poster-card" onclick="openLightboxBySrc('./assets/work-ganten-3.jpg')">
+                <span class="zoom-hint">放大查看 ↗</span>
+                <img src="./assets/work-ganten-3.jpg" alt="景田 Move On 热爱前行 海报 03">
+                <div class="poster-meta">
+                  <div>
+                    <div class="poster-name">Move On. 热爱前行 · 构图 03</div>
+                    <div class="poster-sub">直立水瓶 × 浪尖冲浪动势平衡</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-block reveal" data-cat="campus">
+            <div class="proj-header">
+              <div>
+                <div class="proj-index">PROJECT 03 · 图形创意海报 × 多栏报刊版式 × 标志设计</div>
+                <h3 class="proj-title">校园平面视觉、编辑版式与品牌标识专题</h3>
+                <p class="proj-conclusion">覆盖公益图形海报、多栏报刊版式与图形标志三大平面方向，累计落地 6 件完整作品。</p>
+              </div>
+              <span class="proj-badge">海报 + 报刊 + Logo · 6 件作品</span>
+            </div>
+
+            <div class="bar-grid">
+              <div class="bar-card">
+                <div class="bar-label">背景 / BACKGROUND</div>
+                <p class="bar-text">面向校园安全宣教、文化遗产专题报刊阅读与班级视觉识别建设三大真实场景，满足不同载体的信息传达与标识记忆需求。</p>
+              </div>
+              <div class="bar-card">
+                <div class="bar-label">行动 / ACTION</div>
+                <p class="bar-text">使用 <strong>PS、AI、CDR</strong>，以留白与红黑图形同构创作 <span class="data-hl">4 幅</span>《平安校园》海报；独立担任《中国文化遗产报》跨页多栏图文网格排版；并为“创意与管理学院 · 艺术A2525班”设计深紫与珊瑚粉几何嵌套 Logo 标识。</p>
+              </div>
+              <div class="bar-card">
+                <div class="bar-label">结果 / RESULT</div>
+                <p class="bar-text">累计产出 <span class="data-hl">6 件</span> 完整平面与标志作品，形成覆盖视觉焦点海报、复杂长文排版与品牌符号设计的扎实实践成果。</p>
+              </div>
+            </div>
+
+            <div class="safety-quad">
+              <div class="safety-card" onclick="openLightboxBySrc('./assets/work-campus-exit.jpg')">
+                <span class="zoom-hint">放大 ↗</span>
+                <img src="./assets/work-campus-exit.jpg" alt="平安校园 安全出口">
+                <div class="safety-cap">安全出口 · 校园应急疏散</div>
+              </div>
+              <div class="safety-card" onclick="openLightboxBySrc('./assets/work-campus-electric.jpg')">
+                <span class="zoom-hint">放大 ↗</span>
+                <img src="./assets/work-campus-electric.jpg" alt="平安校园 一插就触电">
+                <div class="safety-cap">一插就触电 · 用电安全</div>
+              </div>
+              <div class="safety-card" onclick="openLightboxBySrc('./assets/work-campus-scam.jpg')">
+                <span class="zoom-hint">放大 ↗</span>
+                <img src="./assets/work-campus-scam.jpg" alt="平安校园 一接就上钩">
+                <div class="safety-cap">一接就上钩 · 防范电诈</div>
+              </div>
+              <div class="safety-card" onclick="openLightboxBySrc('./assets/work-campus-heart.jpg')">
+                <span class="zoom-hint">放大 ↗</span>
+                <img src="./assets/work-campus-heart.jpg" alt="平安校园 每一次心跳都有人听见">
+                <div class="safety-cap">每一次心跳 · 心理健康</div>
+              </div>
+            </div>
+
+            <div class="editorial-bottom-row">
+              <div class="news-feature" onclick="openLightboxBySrc('./assets/work-heritage-news.jpg?v=3')">
+                <span class="zoom-hint">放大查看 ↗</span>
+                <img src="./assets/work-heritage-news.jpg?v=3" alt="中国文化遗产报跨页排版设计">
+                <div class="news-info">
+                  <div class="news-title">《中国文化遗产报》跨页报纸版式设计（完整跨页无裁剪展示）</div>
+                  <p class="news-sub">报头署名“编辑人：简佳豪”。统筹头版紫禁城专题、数据信息框（59项 / 105万+ / 100%）与第 02 版皖南古村落、福建土楼多栏网格排版。点击查看大图与细节缩放 ↗</p>
+                </div>
+              </div>
+
+              <div class="logo-feature" onclick="openLightboxBySrc('./assets/work-logo-a2525.jpg')">
+                <span class="zoom-hint">放大 ↗</span>
+                <div class="logo-img-stage">
+                  <img src="./assets/work-logo-a2525.jpg" alt="创意与管理学院 艺术A2525班 班级 Logo 设计">
+                </div>
+                <div class="news-info">
+                  <div class="news-title">艺术A2525班 · 视觉标识（Logo）设计</div>
+                  <p class="news-sub">创意与管理学院 · ART CLASS A2525。将字母“A”与数字“2525”进行几何负空间嵌套，搭配深紫与珊瑚粉撞色，强化班级识别符号。点击放大 ↗</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 5. Experience + Education & Honors -->
+  <section id="experience" class="section-light">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-kicker">03 / EXPERIENCE &amp; CREDENTIALS</div>
+          <h2 class="sec-title">工作实践、教育背景与荣誉</h2>
+        </div>
+        <p class="sec-desc">所有经历、成绩与证书均源于真实校内任职与社会实践，先说结论，再呈事实。</p>
+      </div>
+
+      <div class="split-grid">
+        <div>
+          <div class="timeline">
+            <div class="tl-item reveal" data-delay="0">
+              <div class="tl-head">
+                <h3 class="tl-org">南昌工学院 · 学院学生会｜办公部部长</h3>
+                <span class="tl-tag">校内职务</span>
+              </div>
+              <div class="tl-conclusion">以严谨统筹保障校园组织日常运转</div>
+              <p class="tl-body">
+                担任学院学生会<strong>办公部部长</strong>期间，负责部门日常办公事务管理、信息上传下达及跨部门活动配合，承担各类活动前期的资料整理、物资沟通与落地执行支持，在高频协同中沉淀了细致可靠的执行力与团队协作意识。
+              </p>
+            </div>
+
+            <div class="tl-item reveal" data-delay="120">
+              <div class="tl-head">
+                <h3 class="tl-org">“返家乡”社会实践活动（2 次）｜志愿者</h3>
+                <span class="tl-tag">社会实践</span>
+              </div>
+              <div class="tl-conclusion">在基层后勤与社区教学中践行服务担当</div>
+              <p class="tl-body">
+                两次参加<strong>“返家乡”社会实践活动</strong>，先后承担<strong>学校后勤</strong>保障协助与<strong>社区学生作业辅导教学</strong>工作：在后勤岗位高效配合现场支持与统筹事务；在社区教学中耐心解答课业疑问并梳理学习重点，锻炼了清晰的沟通表达与责任担当。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-stack">
+          <div class="edu-card reveal" data-delay="60">
+            <div class="edu-school">南昌工学院</div>
+            <div class="edu-major">视觉传达设计专业 · 本科大二在读</div>
+            <p class="edu-desc">
+              扎实的视觉传达设计科班培养，当前学业绩点 <strong>GPA 3.3</strong>，政治面貌为<strong>共青团员（入党积极分子）</strong>。专注打磨平面设计审美与执行力的同时，积极融合 AI 新技术提升视觉创作效率。
+            </p>
+          </div>
+
+          <div class="honors-card reveal" data-delay="160">
+            <h3 class="honors-title">荣誉奖项与技能证书</h3>
+            <ul class="honor-list">
+              <li class="honor-item">
+                <span class="honor-badge">二等奖</span>
+                <span><strong>第四届“红色IP·创绘新时代”文化创意设计大赛</strong>（红色文旅赛道，作品《红星照雪》）</span>
+              </li>
+              <li class="honor-item">
+                <span class="honor-badge">证书</span>
+                <span><strong>全国计算机二级证书</strong>（具备规范的计算机应用与软件操作基础）</span>
+              </li>
+              <li class="honor-item">
+                <span class="honor-badge">竞赛</span>
+                <span><strong>“鸿鹄匠才”职业技能大赛</strong>参赛实践经历</span>
+              </li>
+              <li class="honor-item">
+                <span class="honor-badge">实践</span>
+                <span><strong>2 次“返家乡”社会实践活动</strong>经历 &amp; <strong>学院学生会办公部部长</strong></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Floating Rounded Warm-Ink Contact Footer -->
+  <div id="contact" class="footer-outer">
+    <footer class="footer-contact reveal">
+      <div class="footer-grid">
+        <div>
+          <div class="sec-kicker">04 / GET IN TOUCH</div>
+          <h2 class="footer-title">期待加入你的设计团队</h2>
+          <p class="footer-sub">
+            我是简佳豪（男，20 岁，江西新余，南昌工学院视觉传达设计大二在读）。性格踏实、审美与执行力在线、乐于钻研 AI 新工具，欢迎随时联系实习、兼职或项目合作。
+          </p>
+        </div>
+
+        <div class="cta-deck">
+          <button class="btn btn-primary" type="button" onclick="copyText('15279058726', '电话 15279058726')">复制电话：15279058726</button>
+          <a class="btn btn-ghost-dark" href="tel:15279058726">直接拨打电话 ↗</a>
+          <button class="btn btn-ghost-dark" type="button" onclick="copyText('2909641180@qq.com', '邮箱 2909641180@qq.com')">复制邮箱：2909641180@qq.com</button>
+          <a class="btn btn-ghost-dark" href="mailto:2909641180@qq.com">发送邮件给我 ↗</a>
+          <a class="btn btn-ghost-dark" href="./简佳豪-设计师-个人简历.pdf" download>下载 PDF 简历 ↓</a>
+          <a class="btn btn-ghost-dark" href="./简佳豪-设计师-个人简历.docx" download>下载 Word 简历 ↓</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 简佳豪 · 视觉传达设计个人简历与作品集</span>
+        <span>内容严格基于个人真实经历与原创作品整理</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Animated Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="作品大图查看">
+    <div class="lightbox-inner">
+      <div class="lightbox-img-stage">
+        <img id="lb-img" class="lightbox-img" src="" alt="作品放大视图" onclick="toggleLightboxZoom()">
+      </div>
+      <div class="lightbox-bar">
+        <div class="lightbox-cap-group">
+          <span id="lb-proj" class="lightbox-proj"></span>
+          <span id="lb-cap" class="lightbox-cap"></span>
+        </div>
+        <div class="lightbox-controls">
+          <button id="lb-zoom-btn" class="lb-btn" type="button" onclick="toggleLightboxZoom()">🔍 放大细节</button>
+          <a id="lb-raw-link" class="lb-btn" href="" target="_blank" rel="noopener">原图 ↗</a>
+          <button class="lb-btn" type="button" onclick="stepLightbox(-1)">← 上一张</button>
+          <button class="lb-btn" type="button" onclick="stepLightbox(1)">下一张 →</button>
+          <button class="lb-btn" type="button" onclick="closeLightbox()">关闭 (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const GALLERY_ITEMS = [
+      { src: './assets/work-hongxing-scene.jpg', proj: 'PROJECT 01 · 《红星照雪》', cap: '01 / 07 · 灯光 / 生活 / 摄影棚三联场景展示（Gemini 辅助效果图）' },
+      { src: './assets/work-hongxing-materials.jpg', proj: 'PROJECT 01 · 《红星照雪》', cap: '02 / 07 · 材料结构设计爆炸图（亚克力 / LED / PCB / 铝合金底座）' },
+      { src: './assets/work-hongxing-exploded.jpg', proj: 'PROJECT 01 · 《红星照雪》', cap: '03 / 07 · 红色光影层与电路组件结构拆解图' },
+      { src: './assets/work-hongxing-tech.jpg', proj: 'PROJECT 01 · 《红星照雪》', cap: '04 / 07 · 技术图表三视图（400mm × 180mm × 230mm · 5层结构）' },
+      { src: './assets/work-hongxing-detail.jpg', proj: 'PROJECT 01 · 《红星照雪》', cap: '05 / 07 · 磨砂亚克力质感与红色 LED 发光边缘微距特写' },
+      { src: './assets/work-hongxing-studio1.jpg', proj: 'PROJECT 01 · 《红星照雪》', cap: '06 / 07 · 浅灰摄影棚视角渲染图' },
+      { src: './assets/work-hongxing-studio2.jpg', proj: 'PROJECT 01 · 《红星照雪》', cap: '07 / 07 · 纯白无影棚立体造型渲染图' },
+      { src: './assets/work-wuse-qing.jpg', proj: 'PROJECT 02 · 《五色·见中国》', cap: '青 · 天青（No.01 / 05 · 北宋汝窑天青釉瓷碗）' },
+      { src: './assets/work-wuse-chi.jpg', proj: 'PROJECT 02 · 《五色·见中国》', cap: '赤 · 朱漆（No.02 / 05 · 明代剔红雕漆）' },
+      { src: './assets/work-wuse-mo.jpg', proj: 'PROJECT 02 · 《五色·见中国》', cap: '墨 · 玄墨（No.03 / 05 · 清代松烟云纹古墨）' },
+      { src: './assets/work-ganten-1.jpg', proj: 'PROJECT 02 · 《景田 Move On. 热爱前行》', cap: '构图方案 01 · 雪山剪影 × 瓶身同构 × 海浪冲浪' },
+      { src: './assets/work-ganten-2.jpg', proj: 'PROJECT 02 · 《景田 Move On. 热爱前行》', cap: '构图方案 02 · 斜向动感水带 × 速度线视觉延展' },
+      { src: './assets/work-ganten-3.jpg', proj: 'PROJECT 02 · 《景田 Move On. 热爱前行》', cap: '构图方案 03 · 直立水瓶 × 浪尖冲浪动势平衡' },
+      { src: './assets/work-campus-exit.jpg', proj: 'PROJECT 03 · 《平安校园》系列', cap: '安全出口 · 共建平安校园，守护生命安全' },
+      { src: './assets/work-campus-electric.jpg', proj: 'PROJECT 03 · 《平安校园》系列', cap: '一插就触电 · 设施安全与用电安全海报' },
+      { src: './assets/work-campus-scam.jpg', proj: 'PROJECT 03 · 《平安校园》系列', cap: '一接就上钩 · 网络安全与防范电信诈骗海报' },
+      { src: './assets/work-campus-heart.jpg', proj: 'PROJECT 03 · 《平安校园》系列', cap: '每一次心跳，都有人听见 · 心理健康与支持海报' },
+      { src: './assets/work-heritage-news.jpg?v=3', proj: 'PROJECT 03 · 报刊编辑版式', cap: '《中国文化遗产报》跨页报纸版式设计（编辑/视觉：简佳豪）' },
+      { src: './assets/work-logo-a2525.jpg', proj: 'PROJECT 03 · 标志设计', cap: '创意与管理学院 · 艺术A2525班（ART CLASS A2525）视觉标识' }
+    ];
+
+    /* 1. Top Scroll Progress Bar */
+    const progressEl = document.getElementById('scroll-progress');
+    let scrollTicking = false;
+    function updateScrollProgress() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+      progressEl.style.transform = `scaleX(${ratio})`;
+      scrollTicking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        requestAnimationFrame(updateScrollProgress);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    updateScrollProgress();
+
+    /* 2. Staggered Scroll-Reveal (IntersectionObserver + Safe Fallback) */
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const delay = Number(entry.target.getAttribute('data-delay') || 0);
+            setTimeout(() => entry.target.classList.add('visible'), delay);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    /* 3. Hero Count-Up Animation */
+    (function runCountUps() {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.count-up').forEach(el => {
+        const target = parseFloat(el.getAttribute('data-target'));
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        if (reduced || isNaN(target)) {
+          el.textContent = target.toFixed(decimals);
+          return;
+        }
+        const duration = 900;
+        const start = performance.now();
+        function frame(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 4);
+          el.textContent = (target * eased).toFixed(decimals);
+          if (p < 1) requestAnimationFrame(frame);
+          else el.textContent = target.toFixed(decimals);
+        }
+        requestAnimationFrame(frame);
+      });
+    })();
+
+    /* 4. Portrait Stage Subtle 3D Mouse Tilt */
+    (function initPortraitTilt() {
+      const stage = document.getElementById('portrait-stage');
+      const offset = document.getElementById('portrait-offset');
+      if (!stage || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      stage.addEventListener('mousemove', e => {
+        const rect = stage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        stage.style.transform = `rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
+        if (offset) offset.style.transform = `translate3d(${(-x * 10).toFixed(1)}px, ${(-y * 10).toFixed(1)}px, 0)`;
+      });
+      stage.addEventListener('mouseleave', () => {
+        stage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        if (offset) offset.style.transform = 'translate3d(0, 0, 0)';
+      });
+    })();
+
+    /* 5. Smooth Crossfade Stage Switcher */
+    function selectStage(btn, src, caption) {
+      document.querySelectorAll('.thumb-item').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+      const stageImg = document.getElementById('hx-stage-img');
+      if (stageImg.getAttribute('src') === src) return;
+      stageImg.classList.add('fading');
+      setTimeout(() => {
+        stageImg.setAttribute('src', src);
+        document.getElementById('hx-stage-caption').textContent = caption;
+        stageImg.classList.remove('fading');
+      }, 170);
+    }
+
+    /* 6. Animated Lightbox */
+    let currentLbIndex = 0;
+
+    function openLightboxBySrc(src) {
+      const idx = GALLERY_ITEMS.findIndex(item => item.src === src);
+      currentLbIndex = idx >= 0 ? idx : 0;
+      setLightboxZoom(false);
+      renderLightbox(false);
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function setLightboxZoom(zoomed) {
+      const lb = document.getElementById('lightbox');
+      const btn = document.getElementById('lb-zoom-btn');
+      lb.classList.toggle('zoomed', zoomed);
+      if (btn) btn.textContent = zoomed ? '适应窗口' : '🔍 放大细节';
+    }
+
+    function toggleLightboxZoom() {
+      const lb = document.getElementById('lightbox');
+      setLightboxZoom(!lb.classList.contains('zoomed'));
+    }
+
+    function renderLightbox(animateStep) {
+      const item = GALLERY_ITEMS[currentLbIndex];
+      const img = document.getElementById('lb-img');
+      const rawLink = document.getElementById('lb-raw-link');
+      if (rawLink) rawLink.setAttribute('href', item.src);
+      if (animateStep) {
+        img.classList.add('stepping');
+        setTimeout(() => {
+          img.setAttribute('src', item.src);
+          document.getElementById('lb-proj').textContent = item.proj;
+          document.getElementById('lb-cap').textContent = item.cap;
+          img.classList.remove('stepping');
+        }, 140);
+      } else {
+        img.setAttribute('src', item.src);
+        document.getElementById('lb-proj').textContent = item.proj;
+        document.getElementById('lb-cap').textContent = item.cap;
+      }
+    }
+
+    function stepLightbox(delta) {
+      currentLbIndex = (currentLbIndex + delta + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+      setLightboxZoom(false);
+      renderLightbox(true);
+    }
+
+    function closeLightbox() {
+      setLightboxZoom(false);
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lightbox').addEventListener('click', function (e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    /* 7. Filter Tabs with Entrance Animation */
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const filter = this.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.querySelectorAll('.project-block').forEach(block => {
+          const cat = block.getAttribute('data-cat');
+          block.classList.remove('animating');
+          if (filter === 'all' || cat === filter) {
+            block.classList.remove('hidden');
+            block.classList.add('visible');
+            void block.offsetWidth;
+            block.classList.add('animating');
+          } else {
+            block.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    /* 8. Copy + Toast */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('已复制' + label);
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制' + label);
+      } catch (e) {
+        showToast('请手动复制：' + text);
+      }
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
