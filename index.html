@@ -2,7 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="format-detection" content="telephone=no">
   <title>简佳豪 · 视觉传达设计师｜个人简历与作品集</title>
   <style>
     :root {
@@ -48,6 +50,9 @@
       margin: 0;
       padding: 0;
     }
+
+    /* Keep intrinsic image ratios from the width/height attributes */
+    img { height: auto; }
 
     html {
       scroll-behavior: smooth;
@@ -1800,6 +1805,376 @@
         padding: 20px;
       }
     }
+
+    /* ==================================================================
+       Mobile Refinement · ≤768px
+       仅覆盖手机端：排版节奏、点击区域、作品浏览方式
+       ================================================================== */
+    .mobile-nav { display: none; }
+
+    @media (max-width: 768px) {
+      :root {
+        --radius-sm: 7px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+      }
+
+      html { -webkit-text-size-adjust: 100%; }
+      body { -webkit-tap-highlight-color: transparent; }
+      .container { padding: 0 18px; }
+
+      /* ---------- 顶栏：修掉名牌竖排 ---------- */
+      .topbar { background: rgba(250, 248, 245, 0.94); }
+      .topbar-inner { height: 56px; gap: 10px; }
+      .brand { flex: 0 1 auto; min-width: 0; gap: 9px; }
+      .brand-seal { flex: 0 0 auto; width: 28px; height: 28px; font-size: 14px; }
+      .brand-text { display: block; min-width: 0; }
+      .brand-name { display: block; font-size: 15px; line-height: 1.25; white-space: nowrap; }
+      .brand-sub { display: none; }
+      .nav-actions { flex: 0 0 auto; }
+      .nav-actions .btn { height: 36px; padding: 0 13px; font-size: 12px; }
+
+      /* ---------- 章节快捷导航 ---------- */
+      .mobile-nav {
+        position: fixed;
+        top: 57px;
+        left: 0;
+        right: 0;
+        z-index: 79;
+        display: flex;
+        gap: 6px;
+        padding: 7px 12px 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        background: rgba(250, 248, 245, 0.95);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line-light);
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s var(--ease-out-expo), opacity 0.24s ease;
+      }
+      .mobile-nav::-webkit-scrollbar { display: none; }
+      .mobile-nav.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+      .mobile-nav a {
+        flex: 0 0 auto;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        background: rgba(28, 25, 23, 0.045);
+        white-space: nowrap;
+        transition: color 0.2s ease, background 0.2s ease;
+      }
+      .mobile-nav a.is-active { color: #FFFFFF; background: var(--pavilion-dark); }
+
+      #skills, #portfolio, #experience, #contact, #project-hongxing { scroll-margin-top: 108px; }
+
+      /* ---------- 首屏 ---------- */
+      .hero { padding: 22px 0 34px; }
+      .hero-grid { gap: 26px; }
+      .status-pill {
+        font-size: 11.5px;
+        line-height: 1.45;
+        padding: 6px 11px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+      }
+      .status-dot { flex: 0 0 auto; width: 6px; height: 6px; }
+      .hero-eyebrow { font-size: 10px; letter-spacing: 0.12em; margin-bottom: 6px; }
+      .hero-title { font-size: 33px; line-height: 1.18; }
+      .hero-tagline { margin-top: 10px; font-size: 16px; line-height: 1.55; }
+      .hero-bio { margin-top: 12px; padding-left: 12px; font-size: 14px; line-height: 1.8; }
+
+      .hero-cta-row {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .hero-cta-row .btn {
+        height: 44px;
+        padding: 0 10px;
+        font-size: 13px;
+        border-radius: 9px;
+      }
+      .hero-cta-row .btn-primary { grid-column: 1 / -1; font-size: 14px; }
+      .hero-word-btn { display: none; }
+
+      .hero-metrics { margin-top: 20px; gap: 9px; }
+      .metric-box { padding: 11px 12px 10px; border-radius: 11px; }
+      .metric-val { font-size: 19px; }
+      .metric-label { margin-top: 3px; font-size: 10.5px; line-height: 1.4; }
+
+      .hero-visual { margin-top: 20px; padding: 0; }
+      .portrait-stage { max-width: 232px; }
+      .portrait-offset-frame { display: none; }
+      .portrait-card { padding: 9px; border-radius: 18px; box-shadow: 0 14px 30px rgba(28, 25, 23, 0.10); }
+      .portrait-img-wrap { border-radius: 12px; }
+      .portrait-caption { margin-top: 9px; gap: 6px; }
+      .portrait-name { font-size: 12.5px; }
+      .portrait-meta { font-size: 10.5px; }
+      .seal-tag { font-size: 9.5px; padding: 3px 6px; }
+      .floating-work-pill {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: fit-content;
+        max-width: 100%;
+        margin: 10px auto 0;
+        padding: 7px 10px;
+        border-radius: 11px;
+        animation: none;
+      }
+      .floating-thumb { width: 32px; height: 32px; }
+      .floating-title { font-size: 11.5px; }
+      .floating-sub { font-size: 9.5px; }
+
+      /* ---------- 区块标题 ---------- */
+      .section-light { padding: 38px 0 42px; }
+      .sec-head { gap: 8px; margin-bottom: 18px; padding-bottom: 12px; }
+      .sec-kicker { font-size: 10px; letter-spacing: 0.12em; }
+      .sec-title { font-size: 23px; line-height: 1.3; }
+      .sec-desc { font-size: 12.5px; line-height: 1.7; }
+
+      /* ---------- 能力卡片 ---------- */
+      .bento-grid { gap: 10px; }
+      .bento-card { padding: 16px 15px; gap: 10px; }
+      .bento-num { font-size: 10px; padding: 2px 7px; }
+      .bento-cat { font-size: 10.5px; }
+      .bento-title { font-size: 15.5px; line-height: 1.45; }
+      .bento-body { font-size: 13.5px; line-height: 1.78; }
+      .pill-group { gap: 6px; }
+      .tool-pill { font-size: 10px; padding: 4px 8px; }
+
+      .marquee-bridge { padding: 8px 0 22px; }
+      .marquee-track { gap: 22px; }
+      .marquee-item { font-size: 10.5px; gap: 22px; letter-spacing: 0.1em; }
+
+      /* ---------- 作品展厅外框 ---------- */
+      .pavilion-outer { padding: 0 8px 16px; }
+      .pavilion-shell { padding: 24px 12px 20px; border-radius: 20px; }
+      .pavilion-shell .sec-head { padding-bottom: 12px; }
+
+      /* 筛选横滑，不再占四行 */
+      .filter-bar {
+        flex-wrap: nowrap;
+        gap: 7px;
+        margin: 0 -12px 18px;
+        padding: 0 12px 2px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .filter-bar::-webkit-scrollbar { display: none; }
+      .filter-btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        height: 38px;
+        padding: 0 13px;
+        font-size: 12px;
+      }
+
+      .project-list { gap: 16px; }
+      .project-block { padding: 16px 13px 18px; border-radius: 16px; }
+      .proj-header { gap: 10px; margin-bottom: 14px; }
+      .proj-index { font-size: 9.5px; line-height: 1.6; letter-spacing: 0.1em; margin-bottom: 5px; }
+      .proj-title { font-size: 19.5px; line-height: 1.35; }
+      .proj-conclusion { margin-top: 7px; font-size: 13px; line-height: 1.72; }
+      .proj-badge { font-size: 11px; padding: 5px 10px; white-space: normal; }
+
+      .bar-grid { gap: 8px; margin-bottom: 14px; }
+      .bar-card { padding: 11px 12px; border-radius: 11px; }
+      .bar-label { font-size: 9.5px; gap: 6px; margin-bottom: 5px; }
+      .bar-text { font-size: 13px; line-height: 1.72; }
+
+      /* ---------- 作品舞台：去掉黑边空白 ---------- */
+      .stage-wrap { gap: 9px; }
+      .stage-main { border-radius: 12px; }
+      .stage-img-box { min-height: 0; padding: 0; background: #0E0D0C; }
+      .stage-img-box img { width: 100%; height: auto; max-height: none; border-radius: 0; display: block; }
+      .stage-footer { flex-direction: column; align-items: stretch; gap: 7px; padding: 10px 11px 11px; }
+      .stage-caption { font-size: 11.5px; line-height: 1.55; }
+      .stage-footer .btn { height: 40px; font-size: 12px; }
+
+      /* 缩略图改横滑 */
+      .thumb-rail {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .thumb-rail::-webkit-scrollbar { display: none; }
+      .thumb-item { flex: 0 0 122px; scroll-snap-align: start; border-radius: 8px; }
+      .thumb-item img { aspect-ratio: 4 / 3 !important; height: auto; }
+      .thumb-label {
+        height: 34px;
+        padding: 5px 7px;
+        font-size: 10px;
+        line-height: 1.35;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      /* ---------- 海报墙：横滑（每组 3 张，避免落单留空） ---------- */
+      .poster-trio {
+        display: flex;
+        gap: 9px;
+        margin: 0 -13px 0 0;
+        padding: 0 13px 3px 0;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .poster-trio::-webkit-scrollbar { display: none; }
+      .poster-card { flex: 0 0 46%; scroll-snap-align: start; border-radius: 10px; }
+      .poster-card img { aspect-ratio: 3 / 4.15; }
+      .poster-meta { padding: 8px 9px 9px; }
+      .poster-name { font-size: 11.5px; line-height: 1.4; }
+      .poster-sub {
+        margin-top: 2px;
+        font-size: 10px;
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .zoom-hint { display: none; }
+
+      .safety-quad { gap: 8px; margin-bottom: 12px; }
+      .safety-card { border-radius: 9px; }
+      .safety-cap { padding: 6px 8px; font-size: 10px; line-height: 1.4; }
+
+      .editorial-bottom-row { gap: 11px; }
+      .news-feature, .logo-feature { border-radius: 12px; }
+      .news-info { padding: 11px 12px; }
+      .news-title { font-size: 13px; line-height: 1.45; }
+      .news-sub { font-size: 11.5px; line-height: 1.65; }
+      .logo-img-stage { padding: 12px; }
+      .logo-feature img { max-height: 168px; }
+
+      .sub-gallery-head { margin-top: 16px; margin-bottom: 9px; padding-top: 13px; }
+      .sub-gallery-title { font-size: 12.5px; }
+      .sub-gallery-tag { font-size: 10px; }
+
+      /* ---------- 经历与荣誉 ---------- */
+      .split-grid { gap: 22px; }
+      .timeline { padding-left: 14px; gap: 13px; border-left-width: 1.5px; }
+      .tl-item { padding: 15px 14px; border-radius: 11px; }
+      .tl-item::before { left: -21px; width: 9px; height: 9px; border-width: 2px; }
+      .tl-head { gap: 6px; margin-bottom: 6px; }
+      .tl-org { font-size: 15px; line-height: 1.45; }
+      .tl-tag { font-size: 9.5px; padding: 2px 7px; }
+      .tl-conclusion { font-size: 12.5px; line-height: 1.5; margin-bottom: 6px; }
+      .tl-body { font-size: 13px; line-height: 1.78; }
+
+      .edu-stack { gap: 11px; }
+      .edu-card { padding: 18px 15px; border-radius: 12px; }
+      .edu-card::after { top: 12px; right: 12px; font-size: 10.5px; padding: 3px 8px; }
+      .edu-school { font-size: 18px; }
+      .edu-major { font-size: 12px; line-height: 1.5; margin-top: 5px; }
+      .edu-desc { margin-top: 9px; font-size: 12.5px; line-height: 1.75; }
+      .honors-card { padding: 15px 14px; border-radius: 12px; }
+      .honors-title { font-size: 14px; margin-bottom: 10px; }
+      .honor-list { gap: 9px; }
+      .honor-item { gap: 7px; padding-bottom: 9px; font-size: 12px; line-height: 1.65; }
+      .honor-badge { font-size: 9.5px; padding: 2px 5px; }
+
+      /* ---------- 页脚 ---------- */
+      .footer-outer { padding: 4px 8px 20px; }
+      .footer-contact { padding: 24px 15px 18px; border-radius: 20px; }
+      .footer-grid { gap: 16px; padding-bottom: 16px; }
+      .footer-title { font-size: 22px; line-height: 1.32; }
+      .footer-sub { font-size: 12.5px; line-height: 1.75; }
+      .cta-deck { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+      .cta-deck .btn {
+        min-height: 42px;
+        height: auto;
+        padding: 8px 6px;
+        font-size: 11.5px;
+        white-space: nowrap;
+      }
+      .cta-num { display: none; }
+      .footer-bottom {
+        padding-top: 13px;
+        font-size: 11px;
+        line-height: 1.6;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      /* ---------- 灯箱：全屏 + 左右滑 ---------- */
+      .lightbox { padding: 0; }
+      .lightbox-inner {
+        width: 100%;
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        gap: 0;
+        justify-content: flex-end;
+      }
+      .lightbox-img-stage {
+        flex: 1;
+        min-height: 0;
+        padding: 56px 10px 4px;
+        align-items: center;
+      }
+      .lightbox-img { max-height: calc(100dvh - 205px); max-width: 100%; border-radius: 8px; }
+      .lightbox.zoomed .lightbox-img-stage { max-height: none; }
+      .lightbox.zoomed .lightbox-img { width: 1800px; }
+      .lightbox-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
+        background: linear-gradient(to top, rgba(18, 16, 15, 0.96), rgba(18, 16, 15, 0));
+      }
+      .lightbox-cap-group { gap: 3px; }
+      .lightbox-proj { font-size: 9.5px; }
+      .lightbox-cap { font-size: 12.5px; line-height: 1.45; }
+      .lightbox-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .lb-btn { display: flex; align-items: center; justify-content: center; height: 42px; padding: 0 8px; font-size: 12.5px; border-radius: 9px; }
+
+      .lb-close, .lb-prev, .lb-next {
+        position: fixed;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        font-size: 0;
+        border-radius: 50%;
+        background: rgba(27, 25, 24, 0.62);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+      }
+      .lb-close { top: calc(10px + env(safe-area-inset-top)); right: 12px; width: 42px; height: 42px; }
+      .lb-close::before { content: "✕"; font-size: 16px; line-height: 1; }
+      .lb-prev, .lb-next { top: 42%; width: 42px; height: 42px; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
+      .lb-prev::before { content: "‹"; font-size: 26px; line-height: 1; }
+      .lb-next::before { content: "›"; font-size: 26px; line-height: 1; }
+
+      .toast { right: 14px; bottom: 18px; left: 14px; text-align: center; font-size: 12.5px; }
+    }
+
+    /* 极窄屏再收一档 */
+    @media (max-width: 360px) {
+      .hero-title { font-size: 30px; }
+      .hero-cta-row .btn { font-size: 12px; }
+      .metric-label { font-size: 10px; }
+      .cta-deck .btn { font-size: 10.5px; }
+    }
   </style>
 </head>
 <body>
@@ -1827,6 +2202,15 @@
     </div>
   </header>
 
+  <!-- Mobile-only section nav (appears after the hero) -->
+  <nav id="mobile-nav" class="mobile-nav" aria-label="手机端章节导航">
+    <a href="#top" class="is-active">首页</a>
+    <a href="#skills">核心能力</a>
+    <a href="#portfolio">作品展厅</a>
+    <a href="#experience">经历荣誉</a>
+    <a href="#contact">联系方式</a>
+  </nav>
+
   <!-- 2. Editorial Hero Section -->
   <section id="top" class="hero">
     <div class="hero-orb hero-orb-1"></div>
@@ -1850,7 +2234,7 @@
         <div class="hero-cta-row">
           <a class="btn btn-primary" href="#portfolio">浏览 19 件代表作品 ↓</a>
           <a class="btn btn-dark" href="./简佳豪-设计师-个人简历.pdf" download>下载 PDF 简历</a>
-          <a class="btn btn-outline" href="./简佳豪-设计师-个人简历.docx" download>下载 Word 简历</a>
+          <a class="btn btn-outline hero-word-btn" href="./简佳豪-设计师-个人简历.docx" download>下载 Word 简历</a>
           <button class="btn btn-outline" type="button" onclick="copyText('15279058726', '电话号码 15279058726')">复制电话</button>
         </div>
 
@@ -1879,7 +2263,7 @@
           <div id="portrait-offset" class="portrait-offset-frame"></div>
           <div class="portrait-card">
             <div class="portrait-img-wrap">
-              <img src="./assets/portrait.png" alt="简佳豪美式证件照">
+              <img loading="lazy" decoding="async" src="./assets/portrait.png" alt="简佳豪美式证件照" fetchpriority="high" decoding="async" width="700" height="1000">
             </div>
             <div class="portrait-caption">
               <div>
@@ -1890,7 +2274,7 @@
             </div>
           </div>
           <a href="#project-hongxing" class="floating-work-pill">
-            <img class="floating-thumb" src="./assets/work-hongxing-studio1.jpg" alt="红星照雪台灯缩略图">
+            <img class="floating-thumb" src="./assets/work-hongxing-studio1.jpg" alt="红星照雪台灯缩略图" width="1024" height="558">
             <div>
               <div class="floating-title">代表作《红星照雪》</div>
               <div class="floating-sub">Gemini 辅助效果图 · 二等奖 →</div>
@@ -2074,7 +2458,7 @@
             <div class="stage-wrap">
               <div class="stage-main">
                 <div class="stage-img-box" onclick="openLightboxBySrc(document.getElementById('hx-stage-img').getAttribute('src'))">
-                  <img id="hx-stage-img" src="./assets/work-hongxing-scene.jpg" alt="《红星照雪》台灯场景展示">
+                  <img id="hx-stage-img" src="./assets/work-hongxing-scene.jpg" alt="《红星照雪》台灯场景展示" width="1024" height="558">
                 </div>
                 <div class="stage-footer">
                   <span id="hx-stage-caption" class="stage-caption">01 / 07 · 灯光 / 生活 / 摄影棚三联场景展示（Gemini 辅助效果图）</span>
@@ -2084,31 +2468,31 @@
 
               <div class="thumb-rail">
                 <button class="thumb-item active" type="button" onclick="selectStage(this, './assets/work-hongxing-scene.jpg', '01 / 07 · 灯光 / 生活 / 摄影棚三联场景展示（Gemini 辅助效果图）')">
-                  <img src="./assets/work-hongxing-scene.jpg" alt="场景展示">
+                  <img loading="lazy" decoding="async" src="./assets/work-hongxing-scene.jpg" alt="场景展示" width="1024" height="558">
                   <div class="thumb-label">01 · 三联场景展示</div>
                 </button>
                 <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-materials.jpg', '02 / 07 · 材料结构设计爆炸图（亚克力 / LED / PCB / 铝合金底座）')">
-                  <img src="./assets/work-hongxing-materials.jpg" alt="材料结构图">
+                  <img loading="lazy" decoding="async" src="./assets/work-hongxing-materials.jpg" alt="材料结构图" width="1024" height="572">
                   <div class="thumb-label">02 · 材料结构图</div>
                 </button>
                 <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-exploded.jpg', '03 / 07 · 红色光影层与电路组件结构拆解图')">
-                  <img src="./assets/work-hongxing-exploded.jpg" alt="结构拆解图">
+                  <img loading="lazy" decoding="async" src="./assets/work-hongxing-exploded.jpg" alt="结构拆解图" width="1024" height="601">
                   <div class="thumb-label">03 · 结构拆解图</div>
                 </button>
                 <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-tech.jpg', '04 / 07 · 技术图表三视图（400mm × 180mm × 230mm · 5层结构）')">
-                  <img src="./assets/work-hongxing-tech.jpg" alt="技术图表">
+                  <img loading="lazy" decoding="async" src="./assets/work-hongxing-tech.jpg" alt="技术图表" width="1024" height="571">
                   <div class="thumb-label">04 · 技术图表三视图</div>
                 </button>
                 <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-detail.jpg', '05 / 07 · 磨砂亚克力质感与红色 LED 发光边缘微距特写')">
-                  <img src="./assets/work-hongxing-detail.jpg" alt="材质特写">
+                  <img loading="lazy" decoding="async" src="./assets/work-hongxing-detail.jpg" alt="材质特写" width="1024" height="558">
                   <div class="thumb-label">05 · 红光材质特写</div>
                 </button>
                 <button class="thumb-item" type="button" onclick="selectStage(this, './assets/work-hongxing-studio1.jpg', '06 / 07 · 浅灰摄影棚视角渲染图')">
-                  <img src="./assets/work-hongxing-studio1.jpg" alt="浅灰影棚渲染">
+                  <img loading="lazy" decoding="async" src="./assets/work-hongxing-studio1.jpg" alt="浅灰影棚渲染" width="1024" height="558">
                   <div class="thumb-label">06 · 浅灰影棚渲染</div>
                 </button>
                 <button class="thumb-item" type="button" style="grid-column: span 2;" onclick="selectStage(this, './assets/work-hongxing-studio2.jpg', '07 / 07 · 纯白无影棚立体造型渲染图')">
-                  <img src="./assets/work-hongxing-studio2.jpg" alt="纯白影棚渲染" style="aspect-ratio: 21 / 8;">
+                  <img loading="lazy" decoding="async" src="./assets/work-hongxing-studio2.jpg" alt="纯白影棚渲染" style="aspect-ratio: 21 / 8;" width="1024" height="558">
                   <div class="thumb-label">07 · 纯白影棚造型渲染（点击切换 / 双击或点左侧放大）</div>
                 </button>
               </div>
@@ -2144,7 +2528,7 @@
             <div class="poster-trio">
               <div class="poster-card" onclick="openLightboxBySrc('./assets/work-wuse-qing.jpg')">
                 <span class="zoom-hint">放大查看 ↗</span>
-                <img src="./assets/work-wuse-qing.jpg" alt="五色见中国 青·天青海报">
+                <img loading="lazy" decoding="async" src="./assets/work-wuse-qing.jpg" alt="五色见中国 青·天青海报" width="728" height="1024">
                 <div class="poster-meta">
                   <div>
                     <div class="poster-name">青 · 天青（雨过天青云破处）</div>
@@ -2154,7 +2538,7 @@
               </div>
               <div class="poster-card" onclick="openLightboxBySrc('./assets/work-wuse-chi.jpg')">
                 <span class="zoom-hint">放大查看 ↗</span>
-                <img src="./assets/work-wuse-chi.jpg" alt="五色见中国 赤·朱漆海报">
+                <img loading="lazy" decoding="async" src="./assets/work-wuse-chi.jpg" alt="五色见中国 赤·朱漆海报" width="728" height="1024">
                 <div class="poster-meta">
                   <div>
                     <div class="poster-name">赤 · 朱漆（一抹朱漆，三千年不褪）</div>
@@ -2164,7 +2548,7 @@
               </div>
               <div class="poster-card" onclick="openLightboxBySrc('./assets/work-wuse-mo.jpg')">
                 <span class="zoom-hint">放大查看 ↗</span>
-                <img src="./assets/work-wuse-mo.jpg" alt="五色见中国 墨·玄墨海报">
+                <img loading="lazy" decoding="async" src="./assets/work-wuse-mo.jpg" alt="五色见中国 墨·玄墨海报" width="728" height="1024">
                 <div class="poster-meta">
                   <div>
                     <div class="poster-name">墨 · 玄墨（玄之又玄，众妙之门）</div>
@@ -2182,7 +2566,7 @@
             <div class="poster-trio">
               <div class="poster-card" onclick="openLightboxBySrc('./assets/work-ganten-1.jpg')">
                 <span class="zoom-hint">放大查看 ↗</span>
-                <img src="./assets/work-ganten-1.jpg" alt="景田 Move On 热爱前行 海报 01">
+                <img loading="lazy" decoding="async" src="./assets/work-ganten-1.jpg" alt="景田 Move On 热爱前行 海报 01" width="764" height="1024">
                 <div class="poster-meta">
                   <div>
                     <div class="poster-name">Move On. 热爱前行 · 构图 01</div>
@@ -2192,7 +2576,7 @@
               </div>
               <div class="poster-card" onclick="openLightboxBySrc('./assets/work-ganten-2.jpg')">
                 <span class="zoom-hint">放大查看 ↗</span>
-                <img src="./assets/work-ganten-2.jpg" alt="景田 Move On 热爱前行 海报 02">
+                <img loading="lazy" decoding="async" src="./assets/work-ganten-2.jpg" alt="景田 Move On 热爱前行 海报 02" width="768" height="1024">
                 <div class="poster-meta">
                   <div>
                     <div class="poster-name">Move On. 热爱前行 · 构图 02</div>
@@ -2202,7 +2586,7 @@
               </div>
               <div class="poster-card" onclick="openLightboxBySrc('./assets/work-ganten-3.jpg')">
                 <span class="zoom-hint">放大查看 ↗</span>
-                <img src="./assets/work-ganten-3.jpg" alt="景田 Move On 热爱前行 海报 03">
+                <img loading="lazy" decoding="async" src="./assets/work-ganten-3.jpg" alt="景田 Move On 热爱前行 海报 03" width="768" height="1024">
                 <div class="poster-meta">
                   <div>
                     <div class="poster-name">Move On. 热爱前行 · 构图 03</div>
@@ -2242,22 +2626,22 @@
             <div class="safety-quad">
               <div class="safety-card" onclick="openLightboxBySrc('./assets/work-campus-exit.jpg')">
                 <span class="zoom-hint">放大 ↗</span>
-                <img src="./assets/work-campus-exit.jpg" alt="平安校园 安全出口">
+                <img loading="lazy" decoding="async" src="./assets/work-campus-exit.jpg" alt="平安校园 安全出口" width="724" height="1024">
                 <div class="safety-cap">安全出口 · 校园应急疏散</div>
               </div>
               <div class="safety-card" onclick="openLightboxBySrc('./assets/work-campus-electric.jpg')">
                 <span class="zoom-hint">放大 ↗</span>
-                <img src="./assets/work-campus-electric.jpg" alt="平安校园 一插就触电">
+                <img loading="lazy" decoding="async" src="./assets/work-campus-electric.jpg" alt="平安校园 一插就触电" width="724" height="1024">
                 <div class="safety-cap">一插就触电 · 用电安全</div>
               </div>
               <div class="safety-card" onclick="openLightboxBySrc('./assets/work-campus-scam.jpg')">
                 <span class="zoom-hint">放大 ↗</span>
-                <img src="./assets/work-campus-scam.jpg" alt="平安校园 一接就上钩">
+                <img loading="lazy" decoding="async" src="./assets/work-campus-scam.jpg" alt="平安校园 一接就上钩" width="724" height="1024">
                 <div class="safety-cap">一接就上钩 · 防范电诈</div>
               </div>
               <div class="safety-card" onclick="openLightboxBySrc('./assets/work-campus-heart.jpg')">
                 <span class="zoom-hint">放大 ↗</span>
-                <img src="./assets/work-campus-heart.jpg" alt="平安校园 每一次心跳都有人听见">
+                <img loading="lazy" decoding="async" src="./assets/work-campus-heart.jpg" alt="平安校园 每一次心跳都有人听见" width="724" height="1024">
                 <div class="safety-cap">每一次心跳 · 心理健康</div>
               </div>
             </div>
@@ -2265,7 +2649,7 @@
             <div class="editorial-bottom-row">
               <div class="news-feature" onclick="openLightboxBySrc('./assets/work-heritage-news.jpg?v=3')">
                 <span class="zoom-hint">放大查看 ↗</span>
-                <img src="./assets/work-heritage-news.jpg?v=3" alt="中国文化遗产报跨页排版设计">
+                <img loading="lazy" decoding="async" src="./assets/work-heritage-news.jpg?v=3" alt="中国文化遗产报跨页排版设计" width="4961" height="3508">
                 <div class="news-info">
                   <div class="news-title">《中国文化遗产报》跨页报纸版式设计（完整跨页无裁剪展示）</div>
                   <p class="news-sub">报头署名“编辑人：简佳豪”。统筹头版紫禁城专题、数据信息框（59项 / 105万+ / 100%）与第 02 版皖南古村落、福建土楼多栏网格排版。点击查看大图与细节缩放 ↗</p>
@@ -2275,7 +2659,7 @@
               <div class="logo-feature" onclick="openLightboxBySrc('./assets/work-logo-a2525.jpg')">
                 <span class="zoom-hint">放大 ↗</span>
                 <div class="logo-img-stage">
-                  <img src="./assets/work-logo-a2525.jpg" alt="创意与管理学院 艺术A2525班 班级 Logo 设计">
+                  <img loading="lazy" decoding="async" src="./assets/work-logo-a2525.jpg" alt="创意与管理学院 艺术A2525班 班级 Logo 设计" width="1024" height="1024">
                 </div>
                 <div class="news-info">
                   <div class="news-title">艺术A2525班 · 视觉标识（Logo）设计</div>
@@ -2376,9 +2760,9 @@
         </div>
 
         <div class="cta-deck">
-          <button class="btn btn-primary" type="button" onclick="copyText('15279058726', '电话 15279058726')">复制电话：15279058726</button>
+          <button class="btn btn-primary" type="button" onclick="copyText('15279058726', '电话 15279058726')">复制电话<span class="cta-num">：15279058726</span></button>
           <a class="btn btn-ghost-dark" href="tel:15279058726">直接拨打电话 ↗</a>
-          <button class="btn btn-ghost-dark" type="button" onclick="copyText('2909641180@qq.com', '邮箱 2909641180@qq.com')">复制邮箱：2909641180@qq.com</button>
+          <button class="btn btn-ghost-dark" type="button" onclick="copyText('2909641180@qq.com', '邮箱 2909641180@qq.com')">复制邮箱<span class="cta-num">：2909641180@qq.com</span></button>
           <a class="btn btn-ghost-dark" href="mailto:2909641180@qq.com">发送邮件给我 ↗</a>
           <a class="btn btn-ghost-dark" href="./简佳豪-设计师-个人简历.pdf" download>下载 PDF 简历 ↓</a>
           <a class="btn btn-ghost-dark" href="./简佳豪-设计师-个人简历.docx" download>下载 Word 简历 ↓</a>
@@ -2404,11 +2788,11 @@
           <span id="lb-cap" class="lightbox-cap"></span>
         </div>
         <div class="lightbox-controls">
-          <button id="lb-zoom-btn" class="lb-btn" type="button" onclick="toggleLightboxZoom()">🔍 放大细节</button>
-          <a id="lb-raw-link" class="lb-btn" href="" target="_blank" rel="noopener">原图 ↗</a>
-          <button class="lb-btn" type="button" onclick="stepLightbox(-1)">← 上一张</button>
-          <button class="lb-btn" type="button" onclick="stepLightbox(1)">下一张 →</button>
-          <button class="lb-btn" type="button" onclick="closeLightbox()">关闭 (Esc)</button>
+          <button id="lb-zoom-btn" class="lb-btn lb-zoom" type="button" onclick="toggleLightboxZoom()">🔍 放大细节</button>
+          <a id="lb-raw-link" class="lb-btn lb-raw" href="" target="_blank" rel="noopener">原图 ↗</a>
+          <button class="lb-btn lb-prev" type="button" aria-label="上一张" onclick="stepLightbox(-1)">← 上一张</button>
+          <button class="lb-btn lb-next" type="button" aria-label="下一张" onclick="stepLightbox(1)">下一张 →</button>
+          <button class="lb-btn lb-close" type="button" aria-label="关闭" onclick="closeLightbox()">关闭 (Esc)</button>
         </div>
       </div>
     </div>
@@ -2549,6 +2933,7 @@
     }
 
     function toggleLightboxZoom() {
+      if (Date.now() - lbSwipedAt < 350) return;
       const lb = document.getElementById('lightbox');
       setLightboxZoom(!lb.classList.contains('zoomed'));
     }
@@ -2617,6 +3002,54 @@
         });
       });
     });
+
+    /* 7.1 Mobile section nav (show after hero, highlight current) */
+    (function initMobileNav() {
+      const nav = document.getElementById('mobile-nav');
+      if (!nav) return;
+      const links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+      const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      let ticking = false;
+      function sync() {
+        nav.classList.toggle('show', window.scrollY > 360);
+        let active = 0;
+        targets.forEach((t, i) => {
+          if (t.getBoundingClientRect().top - 110 <= 0) active = i;
+        });
+        links.forEach((l, i) => l.classList.toggle('is-active', i === active));
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(sync); ticking = true; }
+      }, { passive: true });
+      sync();
+    })();
+
+    /* 7.2 Swipe between works in the lightbox */
+    let lbSwipedAt = 0;
+    (function initLightboxSwipe() {
+      const stage = document.querySelector('.lightbox-img-stage');
+      if (!stage) return;
+      let sx = 0, sy = 0, tracking = false;
+      stage.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      stage.addEventListener('touchend', e => {
+        if (!tracking) return;
+        tracking = false;
+        if (document.getElementById('lightbox').classList.contains('zoomed')) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - sx;
+        const dy = t.clientY - sy;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          lbSwipedAt = Date.now();
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      });
+    })();
 
     /* 8. Copy + Toast */
     let toastTimer = null;
